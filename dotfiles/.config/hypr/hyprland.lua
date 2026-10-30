@@ -21,8 +21,8 @@ hl.monitor({
 local terminal    = "foot"
 local fileManager = "foot yazi"
 local menu        = "wofi -i --show drun -D key_expand=Tab"
-local ipc = "noctalia-shell ipc call "
-local lock = ipc .. "lockScreen lock"
+local ipc = "noctalia msg "
+local lock = ipc .. "session lock"
 
 
 -------------------
@@ -32,7 +32,7 @@ local lock = ipc .. "lockScreen lock"
 -- https://wiki.hypr.land/Configuring/Basics/Autostart/
 
 hl.on("hyprland.start", function ()
-  hl.exec_cmd("noctalia-shell")
+  hl.exec_cmd("noctalia")
   hl.exec_cmd("pypr")
 end)
 
@@ -234,8 +234,8 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("pypr toggle yazi"))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("pypr fetch_client_menu"))
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("pypr hide \"*\""))
 
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(ipc .. "sessionMenu toggle"))
-hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(ipc .. "notifications toggleHistory"))
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(ipc .. "panel-toggle session"))
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(ipc .. "panel-toggle control-center notifications"))
 
 hl.bind(mainMod .. " + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + space", hl.dsp.exec_cmd(menu))

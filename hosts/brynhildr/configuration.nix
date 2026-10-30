@@ -104,7 +104,7 @@ in
     mangohud
     
     # Noctalia
-    noctalia-shell
+    noctalia
 
     # Gaming
     protonup-qt

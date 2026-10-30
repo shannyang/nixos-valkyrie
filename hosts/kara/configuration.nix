@@ -71,7 +71,11 @@ in
   };
 
   virtualisation = {
-    docker.enable = true;
+    podman = {
+      enable = true;
+      dockerCompat = true;
+      defaultNetwork.settings.dns_enabled = true;
+    };
   };
 
   valkyrie-desktop.hypr = {
@@ -98,9 +102,10 @@ in
     tmux
     gum
     fastfetch
+    podman-compose
 
     # Noctalia
-    noctalia-shell
+    noctalia
   ];
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
@@ -121,7 +126,7 @@ in
       extraGroups = [
         "networkmanager"
         "wheel"
-        "docker"
+        "podman"
       ];
     };
   };
